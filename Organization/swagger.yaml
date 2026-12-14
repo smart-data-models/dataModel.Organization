@@ -1,52 +1,117 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Organization: 
-      $ref: "https://smart-data-models.github.io/dataModel.Organization/Organization/model.yaml#/Organization"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Organization/Organization/swagger.yaml
 info:
-  description:  |
-    An organization such as a school, NGO, corporation, club, etc, mapped from schema.org
   title: Organization
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Organization
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Organization/Organization/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Organization/Organization/examples/example-normalized.jsonld"
+  description: An organization such as a school, NGO, corporation, club, etc, mapped from schema.org
+  version: 0.0.3
+externalDocs:
+  description: Organization data model
+  url: https://github.com/smart-data-models/dataModel.Organization/tree/master/Organization
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOrganizationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Organization
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Organization'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Organization/Organization/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Organization:34f91f29-aadd-45f7-ab9e-4fca2baffdd7
+                    type: Organization
+                    dateCreated: '2022-06-21T08:24:35.905712+02:00'
+                    dateModified: '2022-06-22T09:24:35.905712+02:00'
+                    name: Example Organization
+                    location:
+                      type: Point
+                      coordinates:
+                      - 49.4
+                      - 8.68
+                    address:
+                      addressLocality: Heidelberg
+                      postalCode: '69115'
+                      streetAddress: Example-Street 42
+                    areaServed: Stadt Heidelberg
+                    url: https://www.example-organization-homepage.com
+                    legalName: Beispielname GmbH
+                    taxID: '12345678900'
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Organization/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Organization/Organization/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Organization:34f91f29-aadd-45f7-ab9e-4fca2baffdd7
+                    type: Organization
+                    dateCreated:
+                      type: Property
+                      value: '2022-06-21T08:24:35.905712+02:00'
+                    dateModified:
+                      type: Property
+                      value: '2022-06-22T09:24:35.905712+02:00'
+                    name:
+                      type: Property
+                      value: Example Organization
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 49.4
+                        - 8.68
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: Heidelberg
+                        postalCode: '69115'
+                        streetAddress: Example-Street 42
+                    areaServed:
+                      type: Property
+                      value: Stadt Heidelberg
+                    url:
+                      type: Property
+                      value: https://www.example-organization-homepage.com
+                    legalName:
+                      type: Property
+                      value: Beispielname GmbH
+                    taxID:
+                      type: Property
+                      value: '12345678900'
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Organization/context.jsonld
+components:
+  schemas:
+    Organization:
+      $ref: https://smart-data-models.github.io/dataModel.Organization/Organization/model.yaml#/Organization

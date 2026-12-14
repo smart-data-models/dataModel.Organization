@@ -1,52 +1,167 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Person: 
-      $ref: "https://smart-data-models.github.io/dataModel.Organization/Person/model.yaml#/Person"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Organization/Person/swagger.yaml
 info:
-  description:  |
-    A person (alive, dead, undead, or fictional) mapped from schema.org
   title: Person
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Person
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Organization/Person/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Organization/Person/examples/example-normalized.jsonld"
+  description: A person (alive, dead, undead, or fictional) mapped from schema.org
+  version: 0.0.1
+externalDocs:
+  description: Person data model
+  url: https://github.com/smart-data-models/dataModel.Organization/tree/master/Person
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getPersonEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Person
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Person'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Organization/Person/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:dataModel:id:UZHW:27495447
+                    type: Person
+                    dateCreated: '2022-05-07T06:43:37Z'
+                    dateModified: '2022-12-27T04:25:34Z'
+                    source: ''
+                    name: CEO
+                    alternateName: ''
+                    description: ''
+                    dataProvider: ''
+                    owner:
+                    - urn:ngsi-ld:dataModel:items:WQPT:65442393
+                    - urn:ngsi-ld:dataModel:items:ALHV:33053523
+                    seeAlso:
+                    - urn:ngsi-ld:dataModel:items:LHMU:67329694
+                    - urn:ngsi-ld:dataModel:items:MMZQ:64123812
+                    location:
+                      type: Point
+                      coordinates:
+                      - 40.2403775
+                      - 170.070362
+                    address:
+                      streetAddress: Franklinstrasse 13A
+                      addressLocality: Berlin
+                      addressRegion: Berlin
+                      addressCountry: Germany
+                      postalCode: '10587'
+                      postOfficeBoxNumber: ''
+                    areaServed: Worldwide
+                    additionalName: ''
+                    familyName: Ahle
+                    givenName: Ulrich
+                    telephone: '+491741533348'
+                    email: info@fiware.org
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Organization/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Organization/Person/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:dataModel:id:UZHW:27495447
+                    type: Person
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2022-05-07T06:43:37Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2022-12-27T04:25:34Z'
+                    source:
+                      type: Property
+                      value: ''
+                    name:
+                      type: Property
+                      value: CEO
+                    alternateName:
+                      type: Property
+                      value: ''
+                    description:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: Web
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:dataModel:items:WQPT:65442393
+                      - urn:ngsi-ld:dataModel:items:ALHV:33053523
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:dataModel:items:LHMU:67329694
+                      - urn:ngsi-ld:dataModel:items:MMZQ:64123812
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 52.52
+                        - 13.405
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Franklinstrasse 13A
+                        addressLocality: Berlin
+                        addressRegion: Berlin
+                        addressCountry: Germany
+                        postalCode: '10587'
+                        postOfficeBoxNumber: ''
+                    areaServed:
+                      type: Property
+                      value: Worldwide
+                    additionalName:
+                      type: Property
+                      value: ''
+                    familyName:
+                      type: Property
+                      value: Ahle
+                    givenName:
+                      type: Property
+                      value: Ulrich
+                    telephone:
+                      type: Property
+                      value: '+491741533348'
+                    email:
+                      type: Property
+                      value: info@fiware.org
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Organization/context.jsonld
+components:
+  schemas:
+    Person:
+      $ref: https://smart-data-models.github.io/dataModel.Organization/Person/model.yaml#/Person
